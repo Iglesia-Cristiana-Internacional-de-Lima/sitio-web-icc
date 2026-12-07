@@ -9,7 +9,7 @@ export default function EstudiosHero() {
     <section className="relative w-full min-h-screen overflow-hidden bg-[#0d0d0d]">
       {/* Video background */}
       <div className="absolute inset-0 z-0">
-        <video
+        {/*<video
           autoPlay
           muted
           loop
@@ -17,12 +17,17 @@ export default function EstudiosHero() {
           className="w-full h-full object-cover"
           poster="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=1920&q=80"
         >
-          {/* Placeholder video - reemplazar con video real de testimonio */}
           <source
             src="https://cdn.coverr.co/videos/coverr-people-talking-in-a-cafe-4531/1080p.mp4"
             type="video/mp4"
           />
         </video>
+          {/* Placeholder video - reemplazar con video real de testimonio */}
+        <img
+          src="/images/team/luis-mendoza.jpg"
+          alt=""
+          className="w-full h-full object-cover"
+        />
         {/* Overlay gradients */}
         <div className="absolute inset-0 bg-gradient-to-t from-[#0d0d0d] via-[#0d0d0d]/60 to-[#0d0d0d]/40" />
         <div className="absolute inset-0 bg-gradient-to-r from-[#0d0d0d]/80 via-transparent to-transparent" />
@@ -107,14 +112,14 @@ export default function EstudiosHero() {
                       className="w-full h-full bg-cover bg-center"
                       style={{
                         backgroundImage:
-                          "url(https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=100&q=80)",
+                          "url(/images/team/luis-mendoza.jpg)",
                       }}
                     />
                   </div>
                   <div>
-                    <p className="text-white font-medium">Carlos Mendoza</p>
+                    <p className="text-white font-medium">Luis Mendoza</p>
                     <p className="text-white/50 text-sm">
-                      Ingeniero · 28 años
+                      Ing. · 24 años
                     </p>
                   </div>
                 </div>
