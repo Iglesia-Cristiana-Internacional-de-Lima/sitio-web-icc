@@ -15,7 +15,7 @@ const testimonials = [
   },
   {
     name: "Ivan Hernandez",
-    career: "Ingeniería de Sistemas, PUCP",
+    career: "Ingeniería y minas, PUCP",
     cycle: "8vo ciclo",
     quote:
       "Pensaba que la universidad y la fe no podían coexistir. Evolution me demostró que estaba equivocado. Aquí encontré respuestas a preguntas que tenía desde hace años.",
@@ -24,9 +24,9 @@ const testimonials = [
   {
     name: "Fresly Condezo",
     career: "Ciencias politicas, UNMSM",
-    cycle: "4to ciclo",
+    cycle: "8vo ciclo",
     quote:
-      "En medio de una carrera tan demandante, Evolution es mi espacio para respirar. No es religión vacía, es comunidad real con personas que te entienden.",
+      "Llegué a Evolution hace casi 4 años y encontré una familia que me enseñó que seguir a Dios no es solo creer, sino obedecer su Palabra. Hoy camino junto a hombres y mujeres que perseveran en su relación con Él y me inspiran a ser cada día más como Jesús.",
     img: "/images/evolution-lima/fresly-condezo.jpg",
   },
   {
