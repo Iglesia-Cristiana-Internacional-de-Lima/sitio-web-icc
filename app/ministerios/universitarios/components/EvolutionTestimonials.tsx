@@ -6,36 +6,36 @@ import { ChevronLeft, ChevronRight, Quote } from "lucide-react";
 
 const testimonials = [
   {
-    name: "Sofía Ramírez",
-    career: "Derecho, PUCP",
+    name: "María Gracias Melendez",
+    career: "Comunicaciones, PUCP",
     cycle: "6to ciclo",
     quote:
       "Llegué a Evolution buscando amigos, encontré una familia. El devocional de los jueves se convirtió en el mejor día de mi semana. Por primera vez la fe tiene sentido en mi vida real.",
-    img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
+    img: "/images/evolution-lima/maga.jpg",
   },
   {
-    name: "Carlos Mendoza",
-    career: "Ingeniería de Sistemas, San Marcos",
+    name: "Ivan Hernandez",
+    career: "Ingeniería de Sistemas, PUCP",
     cycle: "8vo ciclo",
     quote:
       "Pensaba que la universidad y la fe no podían coexistir. Evolution me demostró que estaba equivocado. Aquí encontré respuestas a preguntas que tenía desde hace años.",
-    img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+    img: "/images/evolution-lima/ivan-hernandez.jpg",
   },
   {
-    name: "Valentina Torres",
-    career: "Medicina, San Marcos",
+    name: "Fresly Condezo",
+    career: "Ciencias politicas, UNMSM",
     cycle: "4to ciclo",
     quote:
       "En medio de una carrera tan demandante, Evolution es mi espacio para respirar. No es religión vacía, es comunidad real con personas que te entienden.",
-    img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=400&q=80",
+    img: "/images/evolution-lima/fresly-condezo.jpg",
   },
   {
-    name: "Diego Vargas",
-    career: "Arquitectura, PUCP",
+    name: "Benjamín Lazaro",
+    career: "Economía publica, UNMSM",
     cycle: "7mo ciclo",
     quote:
       "El retiro universitario cambió mi perspectiva. Por primera vez entendí que la fe no es solo para crisis, sino para construir algo significativo con mi vida.",
-    img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&q=80",
+    img: "/images/evolution-lima/benjamin-lazaro.jpg",
   },
 ];
 

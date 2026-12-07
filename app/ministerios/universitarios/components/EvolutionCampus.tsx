@@ -10,17 +10,17 @@ const campuses = [
     name: "Evolution PUCP",
     university: "Pontificia Universidad Católica del Perú",
     location: "San Miguel",
-    meetingPoint: "Punto Verde",
+    meetingPoint: "Tinkuy - PUCP",
     day: "Jueves",
     time: "1:00 pm",
     leader: {
-      name: "Mateo Reyes",
-      career: "Ingeniería Civil, 8vo ciclo",
-      img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=400&q=80",
+      name: "Andrea Tello",
+      career: "Administración de empresas, UPC, 6to ciclo",
+      img: "/images/evolution-lima/andrea-tello.jpg",
     },
     description:
-      "Cada jueves nos reunimos en el campus para un devocional corto. 30 minutos para reflexionar, compartir y empezar bien la semana.",
-    img: "https://images.unsplash.com/photo-1562774053-701939374585?w=800&q=80",
+      "¿Y si 40 minutos pudieran cambiar tu manera de ver la vida? Disfruta conocer a Dios junto a más personas",
+    img: "/images/evolution-lima/evolution-pucp2.jpeg",
     whatsapp: "51932835086",
   },
   {
@@ -28,18 +28,18 @@ const campuses = [
     name: "Evolution San Marcos",
     university: "Universidad Nacional Mayor de San Marcos",
     location: "Cercado de Lima",
-    meetingPoint: "Comedor Central",
+    meetingPoint: "Comedor Central - UNMSM ",
     day: "Miércoles",
     time: "12:30 pm",
     leader: {
-      name: "Valeria Torres",
-      career: "Medicina, 6to ciclo",
-      img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=400&q=80",
+      name: "Yair Campos",
+      career: "Ciencias Físicas, UNMSM, 8vo ciclo",
+      img: "/images/evolution-lima/yair-campos.jpg",
     },
     description:
       "En medio del horario más pesado, un espacio para respirar. Almuerza con nosotros y conecta antes de la siguiente clase.",
-    img: "https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=800&q=80",
-    whatsapp: "51999999998",
+    img: "/images/evolution-lima/evolution-san-marcos.jpg",
+    whatsapp: "51932835086",
   },
 ];
 
@@ -85,7 +85,7 @@ export default function EvolutionCampus() {
               className="group relative overflow-hidden rounded-2xl border border-[#e2a633]/20 bg-[#072a12]"
             >
               {/* Campus image */}
-              <div className="relative h-64 overflow-hidden">
+              <div className="relative h-72 md:h-80 overflow-hidden">
                 <div
                   className="absolute inset-0 bg-cover bg-center scale-105 group-hover:scale-100 transition-transform duration-1000"
                   style={{ backgroundImage: `url(${campus.img})` }}
