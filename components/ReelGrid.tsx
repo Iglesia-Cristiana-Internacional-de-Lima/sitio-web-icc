@@ -24,6 +24,27 @@ type ReelGridProps = {
   variant?: "default" | "evolution";
 };
 
+// Convierte el link normal del reel en un link para incrustarlo
+function getEmbedUrl(reel: Reel): string | null {
+  try {
+    const partes = new URL(reel.url).pathname.split("/").filter(Boolean);
+    if (reel.platform === "instagram"){
+      const i =partes.findIndex((p) => p === "reel" || p === "reels" || p === "p");
+      if (i !== -1 && partes[i + 1]) {
+        return `https://www.instagram.com/p/${partes[i + 1]}/embed/`;
+      }
+    }
+    if (reel.platform === "tiktok") {
+      const i = partes.indexOf("video");
+      if (i !== -1 && partes[i + 1]) {
+        return `https://www.tiktok.com/embed/v2/${partes[i + 1]}`;
+      }
+    }
+  } catch {
+  }
+  return null;
+}
+
 function ReelCard({ reel, index, variant = "default" }: { reel: Reel; index: number; variant?: "default" | "evolution" }) {
   return (
     <motion.a
@@ -78,6 +99,36 @@ function ReelCard({ reel, index, variant = "default" }: { reel: Reel; index: num
   );
 }
 
+function ReelEmbed({ reel, index, variant = "default" }: { reel: Reel; index: number; variant?: "default" | "evolution" }) {
+  const src = getEmbedUrl(reel);
+
+  // Si no se pudo armar el link, usamos la tarjeta de siempre
+  if (!src) return <ReelCard reel={reel} index={index} variant={variant} />;
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: "-50px" }}
+      transition={{ duration: 0.6, delay: index * 0.1 }}
+      className={`relative overflow-hidden rounded-lg w-full bg-white ${
+        variant === "evolution" ? "border border-[#e2a633]/20" : ""
+      }`}
+      style={{ aspectRatio: "5/9" }}
+    >
+      <iframe
+        src={src}
+        title={reel.caption || `Reel de ${reel.platform}`}
+        className="absolute inset-0 w-full h-full"
+        loading="lazy"
+        allow="autoplay; encrypted-media; picture-in-picture"
+        allowFullScreen
+        scrolling="no"
+      />
+    </motion.div>
+  );
+}
+
 export default function ReelGrid({
   reels,
   layout = "carousel",
@@ -94,7 +145,7 @@ export default function ReelGrid({
 
   if (layout === "carousel") {
     return (
-      <div className="relative max-w-[900px] mx-auto">
+      <div className="relative max-w-[1100px] mx-auto">
         {currentPage > 0 && (
           <button
             onClick={() => setCurrentPage((p) => p - 1)}
@@ -120,9 +171,9 @@ export default function ReelGrid({
             style={{ transform: `translateX(-${currentPage * 100}%)` }}
           >
             {pages.map((page, pageIdx) => (
-              <div key={pageIdx} className="grid grid-cols-3 gap-1 min-w-full shrink-0">
+              <div key={pageIdx} className="flex flex-col md:flex-row md:justify-center gap-3 min-w-full shrink-0 [&>*]:md:w-[calc((100%-1.5rem)/3)]">
                 {page.map((reel, i) => (
-                  <ReelCard key={i} reel={reel} index={pageIdx * cardsPerPage + i} variant={variant} />
+                  <ReelEmbed key={i} reel={reel} index={pageIdx * cardsPerPage + i} variant={variant} />
                 ))}
               </div>
             ))}
